@@ -1,0 +1,24 @@
+[package]
+name = "tinycolor"
+version = "0.1.0"
+edition = "2021"
+description = "A fast, zero-unsafe Rust port of bgrins/TinyColor"
+
+[lib]
+name = "tinycolor"
+path = "src/lib.rs"
+# NEW: This tells Rust to build a dynamic C-style library for WebAssembly
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+regex = "1.10"
+lazy_static = "1.4"
+# NEW: The bridge between Rust and JavaScript
+wasm-bindgen = "0.2"
+# Clap is used for parsing command line arguments with the macro-style Derive API
+clap = { version = "4.4", features = ["derive"] }
+
+# Optional: Force the output executable file name to be exactly "tinycolor"
+[[bin]]
+name = "tinycolor"
+path = "src/main.rs"
